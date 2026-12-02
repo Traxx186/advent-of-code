@@ -12,7 +12,7 @@ public partial class Day14 : ISolution
     
     public string Name => "Restroom Redoubt";
     
-    [GeneratedRegex(@"-?\d{1,}", RegexOptions.Compiled, "en-US")]
+    [GeneratedRegex(@"-?\d{1,}", RegexOptions.None, "en-US")]
     private static partial Regex NumberRegex();
     
     public string Part1(string inputFile)

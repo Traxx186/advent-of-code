@@ -21,14 +21,18 @@ public partial class Day04 : ISolution
         foreach (var row in grid)
         {
             total += XmasRegex().Matches(string.Join(string.Empty, row)).Count;
-            total += XmasRegex().Matches(string.Join(string.Empty, row.Reverse())).Count;
+            
+            row.Reverse();
+            total += XmasRegex().Matches(string.Join(string.Empty, row)).Count;
         }
 
         for (var i = 0; i < grid[0].Length; i++)
         {
             var col = grid.Select(r => r[i]).ToArray();
             var colText = string.Join(string.Empty, col);
-            var revColText = string.Join(string.Empty, col.Reverse());
+
+            col.Reverse();
+            var revColText = string.Join(string.Empty, col);
 
             total += XmasRegex().Matches(colText).Count;
             total += XmasRegex().Matches(revColText).Count;
@@ -55,10 +59,12 @@ public partial class Day04 : ISolution
                 }
 
                 total += XmasRegex().Matches(string.Join(string.Empty, diagonalList)).Count;
-                total += XmasRegex().Matches(string.Join(string.Empty, diagonalList.Reverse())).Count;
-
+                diagonalList.Reverse();
+                total += XmasRegex().Matches(string.Join(string.Empty, diagonalList)).Count;
+                
                 total += XmasRegex().Matches(string.Join(string.Empty, antiDiagonalList)).Count;
-                total += XmasRegex().Matches(string.Join(string.Empty, antiDiagonalList.Reverse())).Count;
+                antiDiagonalList.Reverse();
+                total += XmasRegex().Matches(string.Join(string.Empty, antiDiagonalList)).Count;
             }
         }
 
@@ -97,8 +103,9 @@ public partial class Day04 : ISolution
 
                 var diagonal = string.Join(string.Empty, diagonalList);
                 var antiDiagonal = string.Join(string.Empty, antiDiagonalList);
-
-                if (validText.Contains(diagonal) && validText.Reverse().Contains(antiDiagonal))
+                
+                validText.Reverse();
+                if (validText.Contains(diagonal) && validText.Contains(antiDiagonal))
                     total++;
             }
         }

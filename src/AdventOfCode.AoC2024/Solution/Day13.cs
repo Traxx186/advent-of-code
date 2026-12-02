@@ -8,7 +8,7 @@ public partial class Day13 : ISolution
 {
     public string Name => "Claw Contraption";
     
-    [GeneratedRegex(@"-?\d{1,}", RegexOptions.Compiled, "en-US")]
+    [GeneratedRegex(@"-?\d{1,}", RegexOptions.None, "en-US")]
     private static partial Regex NumberRegex();
     
     public string Part1(string inputFile)
